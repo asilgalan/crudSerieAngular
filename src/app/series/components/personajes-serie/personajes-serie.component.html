@@ -1,0 +1,18 @@
+<button class="bg-red-400 p-3 m-3" (click)="redireccionaraserie()">Volver</button>
+<div class="grid grid-cols-1 p-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+  @for (perso of personaje(); track $index) {
+  <div
+    class="rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+  >
+    <div class="relative">
+      <img [src]="perso.imagen" alt="{{ perso.nombre }}" class="w-full h-64 object-cover" />
+      <div
+        class="absolute top-3 right-3 bg-yellow-500 text-gray-900 font-bold py-1 px-2 rounded-full flex items-center"
+      >
+        <i class="fas fa-star mr-1"></i>
+        <span>{{ perso.nombre }}</span>
+      </div>
+    </div>
+  </div>
+  }
+</div>

@@ -1,0 +1,101 @@
+<div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-8 text-white text-center">
+    <h1 class="text-3xl font-bold mb-2">Crear Personaje</h1>
+    <p class="text-blue-100 opacity-90">Agrega un nuevo personaje a tu colección</p>
+  </div>
+
+  <!-- Formulario -->
+  <form class="p-8 space-y-8" [formGroup]="personajeForm" (ngSubmit)="onSubmit()">
+    <!-- Campo Nombre -->
+    <div class="space-y-3">
+      <label for="nombre" class="block text-sm font-semibold text-gray-700 uppercase tracking-wide">
+        <i class="fas fa-user mr-2 text-blue-500"></i>
+        Nombre del Personaje
+      </label>
+      <div class="relative">
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          formControlName="nombre"
+          required
+          class="w-full px-4 py-4 pl-11 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 outline-none hover:border-gray-300"
+          placeholder="Ej: Tony Stark, Walter White..."
+        />
+        <i class="fas fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+    </div>
+
+    <!-- Campo Imagen -->
+    <div class="space-y-3">
+      <label for="imagen" class="block text-sm font-semibold text-gray-700 uppercase tracking-wide">
+        <i class="fas fa-image mr-2 text-green-500"></i>
+        URL de la Imagen
+      </label>
+      <div class="relative">
+        <input
+          type="url"
+          id="imagen"
+          name="imagen"
+          formControlName="imagen"
+          required
+          class="w-full px-4 py-4 pl-11 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-300 outline-none hover:border-gray-300"
+          placeholder="https://ejemplo.com/imagen.jpg"
+        />
+        <i class="fas fa-link absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+
+      <!-- Vista previa de imagen -->
+      <div id="vista-previa" class="hidden mt-4">
+        <p class="text-sm text-gray-600 mb-2 font-medium">Vista previa:</p>
+        <img
+          id="imagen-preview"
+          src=""
+          alt="Vista previa"
+          class="w-40 h-40 object-cover rounded-lg border-2 border-gray-300 shadow-lg"
+        />
+      </div>
+    </div>
+
+    <!-- Select Serie -->
+    <div class="space-y-3">
+      <label
+        for="idSerie"
+        class="block text-sm font-semibold text-gray-700 uppercase tracking-wide"
+      >
+        <i class="fas fa-tv mr-2 text-purple-500"></i>
+        Serie
+      </label>
+      <div class="relative">
+        <select
+          id="idSerie"
+          name="idSerie"
+          formControlName="idSerie"
+          required
+          class="w-full px-4 py-4 pl-11 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-300 outline-none hover:border-gray-300 appearance-none bg-white"
+        >
+          @for (serie of series(); track $index) {
+          <option [value]="serie.idSerie">{{ serie.nombre }}</option>
+
+          }
+        </select>
+        <i
+          class="fas fa-chevron-down absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none"
+        ></i>
+        <i class="fas fa-film absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="flex flex-col sm:flex-row gap-4 pt-6">
+      <button
+        type="submit"
+        class="flex-1 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center space-x-2"
+      >
+        <i class="fas fa-plus"></i>
+        <span>Crear Personaje</span>
+      </button>
+    </div>
+  </form>
+</div>

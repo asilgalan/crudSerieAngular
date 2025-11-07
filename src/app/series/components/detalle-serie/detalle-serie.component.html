@@ -1,0 +1,39 @@
+<!-- Versión Minimalista -->
+<div class="grid grid-cols-1 p-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+  <div
+    class="bg-gray-900 rounded-xl overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-500 border border-gray-700 hover:border-green-500"
+  >
+    <!-- Imagen con efecto -->
+    <div class="relative overflow-hidden">
+      <img
+        [src]="serie()!.imagen"
+        [alt]="serie()!.nombre"
+        class="w-full h-64 object-cover transition-transform duration-700 hover:scale-110"
+      />
+      <div
+        class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-500 to-blue-500"
+      ></div>
+      <div
+        class="absolute top-4 right-4 bg-black bg-opacity-70 text-yellow-400 font-bold py-1 px-2 rounded-lg backdrop-blur-sm"
+      >
+        ⭐ {{ serie()!.puntuacion }}
+      </div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="p-5">
+      <h3 class="text-2xl font-bold text-white mb-3 text-center">{{ serie()!.nombre }}</h3>
+
+      <button
+        class="w-full bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-600 hover:to-cyan-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 hover:shadow-2xl border border-transparent hover:border-white flex items-center justify-center space-x-2 group"
+        (click)="redireccionaraPersonasBySerie()"
+      >
+        <i class="fas fa-users group-hover:scale-110 transition-transform duration-300"></i>
+        <span>Explorar Personajes</span>
+        <i
+          class="fas fa-chevron-right group-hover:translate-x-1 transition-transform duration-300"
+        ></i>
+      </button>
+    </div>
+  </div>
+</div>
